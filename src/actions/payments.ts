@@ -46,7 +46,7 @@ export async function createStripePaymentIntent(
     const paymentIntent = await stripe.paymentIntents.create({
       amount: Math.round(amount * 100),
       currency: "usd",
-      automatic_payment_methods: { enabled: true },
+      automatic_payment_methods: { enabled: true, allow_redirects: "never" },
       description: `Gym Membership - ${plan.name} (${cycle})`,
       metadata: {
         plan_id: plan.id,
