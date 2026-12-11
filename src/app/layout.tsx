@@ -25,12 +25,32 @@ export default function RootLayout({
       appearance={{
         variables: {
           colorPrimary: "#10b981",
+          colorPrimaryForeground: "#090a0c",
           colorBackground: "#14171f",
           colorInput: "#0e1015",
           colorInputForeground: "#f3f4f6",
           colorForeground: "#f3f4f6",
           colorMutedForeground: "#9ca3af",
+          colorNeutral: "#e5e7eb",
           borderRadius: "0.75rem",
+        },
+        elements: {
+          card: "bg-[#14171f] border border-white/10 shadow-2xl",
+          socialButtonsBlockButton:
+            "bg-[#1a1e28] border border-white/15 text-zinc-100 hover:bg-[#232836] hover:border-white/25 transition",
+          socialButtonsBlockButtonText: "text-zinc-100 font-medium",
+          formFieldInput:
+            "bg-[#0e1015] border border-white/15 text-zinc-100 placeholder:text-zinc-500 focus:border-emerald-500",
+          formFieldInputShowPasswordButton: "text-zinc-400 hover:text-white",
+          formButtonPrimary:
+            "bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-semibold shadow-none",
+          dividerLine: "bg-white/10",
+          dividerText: "text-zinc-400",
+          footerActionLink: "text-emerald-400 hover:text-emerald-300",
+          userButtonPopoverCard: "bg-[#14171f] border border-white/10",
+          userButtonPopoverActionButton: "text-zinc-200 hover:bg-white/5",
+          userButtonPopoverActionButtonText: "text-zinc-200",
+          userButtonPopoverActionButtonIcon: "text-zinc-400",
         },
       }}
     >
