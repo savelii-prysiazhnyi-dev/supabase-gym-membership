@@ -70,7 +70,8 @@ export function WorkspaceShell({
   };
 
   return (
-    <div className="flex min-h-screen bg-canvas text-zinc-100">
+    <div className="relative flex min-h-screen bg-canvas text-zinc-100">
+      <div className="aurora-top pointer-events-none fixed inset-0 opacity-65" />
       {/* Mobile Backdrop */}
       {mobileOpen && (
         <div
@@ -87,8 +88,8 @@ export function WorkspaceShell({
       >
         <div className="flex h-15 items-center justify-between border-b border-border px-5">
           <Link href="/" className="flex items-center gap-2.5">
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-accent-soft text-accent ring-1 ring-accent/25">
-              <Dumbbell className="h-4 w-4" />
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-accent-soft text-accent ring-1 ring-accent/30">
+              <Dumbbell className="h-3.5 w-3.5" />
             </span>
             <span className="text-sm font-semibold tracking-tight text-white">IronPulse</span>
           </Link>
@@ -139,7 +140,7 @@ export function WorkspaceShell({
           </nav>
 
           {!initialUser.is_admin && (
-            <div className="mt-6 rounded-xl border border-border bg-surface/60 p-3.5">
+            <div className="card-obsidian mt-6 rounded-2xl border border-border p-4">
               <p className="text-xs font-medium text-zinc-400">Membership Status</p>
               {initialSubscription ? (
                 <div className="mt-1.5">
@@ -180,8 +181,8 @@ export function WorkspaceShell({
       </aside>
 
       {/* Main Content */}
-      <div className="flex min-w-0 flex-1 flex-col">
-        <header className="flex h-15 items-center justify-between border-b border-border bg-canvas/90 px-4 backdrop-blur-md lg:px-8">
+      <div className="relative z-10 flex min-w-0 flex-1 flex-col">
+        <header className="flex h-15 items-center justify-between border-b border-border bg-canvas/60 px-4 backdrop-blur-md lg:px-8">
           <div className="flex items-center gap-3">
             <button
               type="button"
@@ -204,14 +205,14 @@ export function WorkspaceShell({
             {initialUser.is_admin ? (
               <Link
                 href="/account/admin/plans/add"
-                className="rounded-lg bg-accent px-3.5 py-1.5 text-xs font-semibold text-zinc-950 transition hover:bg-accent-hover"
+                className="rounded-full bg-accent px-4 py-1.5 text-xs font-semibold text-canvas transition hover:bg-accent-hover"
               >
                 + New Plan
               </Link>
             ) : (
               <Link
                 href="/account/user/purchase-plan"
-                className="rounded-lg border border-border-strong bg-surface px-3.5 py-1.5 text-xs font-medium text-zinc-100 transition hover:bg-surface-hover"
+                className="rounded-full border border-border-strong bg-white/[0.04] px-4 py-1.5 text-xs font-medium text-zinc-100 transition hover:border-accent/40 hover:bg-white/[0.08]"
               >
                 {initialSubscription ? "Renew / Upgrade" : "Get Membership"}
               </Link>

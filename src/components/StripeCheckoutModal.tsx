@@ -70,14 +70,14 @@ function CheckoutForm({ amount, planName, onSuccess, onClose }: CheckoutFormProp
           type="button"
           onClick={onClose}
           disabled={submitting}
-          className="rounded-lg border border-border-strong px-4 py-2 text-sm font-medium text-zinc-300 transition hover:bg-surface-hover disabled:opacity-50"
+          className="rounded-full border border-border-strong px-4 py-2 text-sm font-medium text-zinc-300 transition hover:bg-surface-hover disabled:opacity-50"
         >
           Cancel
         </button>
         <button
           type="submit"
           disabled={!stripe || submitting}
-          className="inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2 text-sm font-semibold text-zinc-950 transition hover:bg-accent-hover disabled:opacity-50"
+          className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2 text-sm font-semibold text-canvas transition hover:bg-accent-hover disabled:opacity-50"
         >
           {submitting ? (
             <>
@@ -134,7 +134,7 @@ export function StripeCheckoutModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-xs">
-      <div className="w-full max-w-lg rounded-2xl border border-border-strong bg-surface p-6 shadow-2xl">
+      <div className="card-obsidian w-full max-w-lg rounded-2xl border border-border-strong p-6 shadow-2xl">
         <div className="mb-5 flex items-center justify-between">
           <div>
             <h2 className="text-lg font-semibold text-white">Complete Checkout</h2>
@@ -157,9 +157,9 @@ export function StripeCheckoutModal({
             appearance: {
               theme: "night",
               variables: {
-                colorPrimary: "#10b981",
-                colorBackground: "#0e1015",
-                colorText: "#f3f4f6",
+                colorPrimary: "#4fe3c1",
+                colorBackground: "#080d0c",
+                colorText: "#f3f6f5",
                 colorDanger: "#ef4444",
                 borderRadius: "10px",
               },

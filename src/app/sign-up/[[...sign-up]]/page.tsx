@@ -4,8 +4,9 @@ import { ArrowLeft, Dumbbell } from "lucide-react";
 
 export default function SignUpPage() {
   return (
-    <div className="relative flex min-h-screen flex-col items-center justify-center bg-canvas px-4 py-12">
-      <div className="pointer-events-none fixed inset-0 bg-[radial-gradient(circle_at_50%_0%,rgba(16,185,129,0.12),transparent_48%)]" />
+    <div className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden bg-canvas px-4 py-12">
+      <div className="aurora-top pointer-events-none fixed inset-0" />
+      <div className="aurora-grid pointer-events-none fixed inset-0" />
 
       <div className="relative z-10 mb-5 flex w-full max-w-[400px] items-center justify-between">
         <Link
@@ -16,8 +17,8 @@ export default function SignUpPage() {
           Back to club
         </Link>
         <div className="flex items-center gap-2 text-sm font-semibold tracking-tight text-white">
-          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-accent-soft text-accent">
-            <Dumbbell className="h-4 w-4" />
+          <span className="flex h-7 w-7 items-center justify-center rounded-full bg-accent-soft text-accent ring-1 ring-accent/25">
+            <Dumbbell className="h-3.5 w-3.5" />
           </span>
           IronPulse
         </div>

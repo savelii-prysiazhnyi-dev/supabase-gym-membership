@@ -93,7 +93,7 @@ export function PurchasePlanClient({ plans }: PurchasePlanClientProps) {
   return (
     <div className="space-y-8">
       {/* Billing Cycle Selector */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-surface p-4">
+      <div className="card-obsidian flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border p-4">
         <div>
           <p className="text-sm font-medium text-white">Billing Cadence</p>
           <p className="text-xs text-zinc-400">Save more with multi-month passes</p>
@@ -106,9 +106,9 @@ export function PurchasePlanClient({ plans }: PurchasePlanClientProps) {
                 key={opt.key}
                 type="button"
                 onClick={() => setCycle(opt.key)}
-                className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-medium transition ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium transition ${
                   active
-                    ? "bg-accent text-zinc-950"
+                    ? "bg-accent text-canvas font-semibold"
                     : "border border-border bg-canvas text-zinc-300 hover:bg-surface-hover"
                 }`}
               >
@@ -116,7 +116,7 @@ export function PurchasePlanClient({ plans }: PurchasePlanClientProps) {
                 {opt.badge && (
                   <span
                     className={`rounded-full px-1.5 py-0.5 text-[10px] ${
-                      active ? "bg-zinc-950/20 text-zinc-950" : "bg-accent-soft text-accent"
+                      active ? "bg-canvas/20 text-canvas" : "bg-accent-soft text-accent"
                     }`}
                   >
                     {opt.badge}
@@ -139,10 +139,10 @@ export function PurchasePlanClient({ plans }: PurchasePlanClientProps) {
               key={plan.id}
               type="button"
               onClick={() => setSelectedPlanId(plan.id)}
-              className={`flex flex-col justify-between rounded-2xl border p-6 text-left transition ${
+              className={`card-obsidian flex flex-col justify-between rounded-2xl border p-6 text-left transition ${
                 isSelected
-                  ? "border-accent bg-surface ring-1 ring-accent/40"
-                  : "border-border bg-surface/60 hover:border-border-strong"
+                  ? "border-accent/60 ring-1 ring-accent/40 shadow-[0_0_40px_-18px_rgba(79,227,193,0.3)]"
+                  : "border-border hover:border-border-strong"
               }`}
             >
               <div>
@@ -177,7 +177,9 @@ export function PurchasePlanClient({ plans }: PurchasePlanClientProps) {
                 <ul className="mt-5 space-y-2 border-t border-border pt-5">
                   {(plan.features ?? []).map((feature) => (
                     <li key={feature} className="flex items-start gap-2 text-xs text-zinc-300">
-                      <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" />
+                      <span className="mt-0.5 flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full bg-accent text-canvas">
+                        <Check className="h-2.5 w-2.5 stroke-[3]" />
+                      </span>
                       <span>{feature}</span>
                     </li>
                   ))}
@@ -190,7 +192,7 @@ export function PurchasePlanClient({ plans }: PurchasePlanClientProps) {
 
       {/* Checkout Summary Bar */}
       {selectedPlan && (
-        <div className="rounded-2xl border border-border-strong bg-surface p-6">
+        <div className="card-obsidian rounded-2xl border border-border-strong p-6">
           <div className="grid gap-6 md:grid-cols-3 md:items-end">
             <div>
               <label
@@ -231,7 +233,7 @@ export function PurchasePlanClient({ plans }: PurchasePlanClientProps) {
                 type="button"
                 onClick={handleStartCheckout}
                 disabled={initializingPayment}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-accent-hover disabled:opacity-50"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-2.5 text-sm font-semibold text-canvas transition hover:bg-accent-hover disabled:opacity-50"
               >
                 {initializingPayment ? (
                   <>

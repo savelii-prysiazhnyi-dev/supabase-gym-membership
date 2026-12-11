@@ -73,7 +73,7 @@ export default async function AccountOverviewPage() {
           </div>
           <Link
             href="/account/admin/plans/add"
-            className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-zinc-950 transition hover:bg-accent-hover"
+            className="inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2 text-sm font-semibold text-canvas transition hover:bg-accent-hover"
           >
             Create Plan
             <ArrowRight className="h-4 w-4" />
@@ -84,10 +84,12 @@ export default async function AccountOverviewPage() {
           {kpis.map((kpi) => {
             const Icon = kpi.icon;
             return (
-              <div key={kpi.label} className="rounded-2xl border border-border bg-surface p-5">
+              <div key={kpi.label} className="card-obsidian rounded-2xl border border-border p-5">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium text-zinc-400">{kpi.label}</span>
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent-soft text-accent">
+                  <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-zinc-400">
+                    {kpi.label}
+                  </span>
+                  <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-accent-soft text-accent ring-1 ring-accent/20">
                     <Icon className="h-4 w-4" />
                   </span>
                 </div>
@@ -98,7 +100,7 @@ export default async function AccountOverviewPage() {
           })}
         </div>
 
-        <div className="rounded-2xl border border-border bg-surface">
+        <div className="card-obsidian rounded-2xl border border-border">
           <div className="flex items-center justify-between border-b border-border px-6 py-4">
             <div>
               <h2 className="text-base font-semibold text-white">Recent Subscriptions</h2>
@@ -181,7 +183,7 @@ export default async function AccountOverviewPage() {
       </div>
 
       {activeSub ? (
-        <div className="rounded-2xl border border-accent/30 bg-surface p-6 shadow-[0_0_40px_-20px_rgba(16,185,129,0.3)]">
+        <div className="card-obsidian rounded-2xl border border-accent/35 p-6 shadow-[0_0_45px_-20px_rgba(79,227,193,0.3)]">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">
@@ -236,7 +238,7 @@ export default async function AccountOverviewPage() {
           </div>
         </div>
       ) : (
-        <div className="rounded-2xl border border-border bg-surface p-8">
+        <div className="card-obsidian rounded-2xl border border-border p-8">
           <h2 className="text-lg font-semibold text-white">No active membership yet</h2>
           <p className="mt-1.5 max-w-lg text-sm text-zinc-400">
             Activate a monthly, quarterly, 6-month, or annual plan to unlock full access to the
@@ -244,7 +246,7 @@ export default async function AccountOverviewPage() {
           </p>
           <Link
             href="/account/user/purchase-plan"
-            className="mt-5 inline-flex items-center gap-2 rounded-lg bg-accent px-5 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-accent-hover"
+            className="mt-5 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-canvas transition hover:bg-accent-hover"
           >
             Explore Plans
             <ArrowRight className="h-4 w-4" />
@@ -255,7 +257,7 @@ export default async function AccountOverviewPage() {
       <div className="grid gap-4 sm:grid-cols-2">
         <Link
           href="/account/user/purchase-plan"
-          className="group rounded-2xl border border-border bg-surface p-5 transition hover:border-border-strong"
+          className="card-obsidian group rounded-2xl border border-border p-5 transition hover:border-border-strong"
         >
           <CreditCard className="h-5 w-5 text-accent" />
           <h3 className="mt-3 text-sm font-semibold text-white group-hover:text-accent">
@@ -267,7 +269,7 @@ export default async function AccountOverviewPage() {
         </Link>
         <Link
           href="/account/user/subscriptions"
-          className="group rounded-2xl border border-border bg-surface p-5 transition hover:border-border-strong"
+          className="card-obsidian group rounded-2xl border border-border p-5 transition hover:border-border-strong"
         >
           <Receipt className="h-5 w-5 text-accent" />
           <h3 className="mt-3 text-sm font-semibold text-white group-hover:text-accent">
