@@ -34,24 +34,33 @@ export async function getCurrentUserFromSupabase(): Promise<ActionResult<UserPro
       email.split("@")[0] ||
       "Member";
 
-    const { data: created, error: createError } = await supabase
-      .from("user_profiles")
-      .insert({
+    const { error: upsertError } = await supabase.from("user_profiles").upsert(
+      {
         clerk_user_id: clerkUser.id,
         email,
         name: fullName,
         is_active: true,
         is_admin: false,
         is_customer: false,
-      })
-      .select("*")
-      .single();
+      },
+      { onConflict: "clerk_user_id", ignoreDuplicates: true }
+    );
 
-    if (createError) {
-      throw new Error(createError.message);
+    if (upsertError) {
+      throw new Error(upsertError.message);
     }
 
-    return { success: true, data: created as UserProfile };
+    const { data: synced, error: refetchError } = await supabase
+      .from("user_profiles")
+      .select("*")
+      .eq("clerk_user_id", clerkUser.id)
+      .single();
+
+    if (refetchError) {
+      throw new Error(refetchError.message);
+    }
+
+    return { success: true, data: synced as UserProfile };
   } catch (err) {
     const message = err instanceof Error ? err.message : "Failed to load user profile.";
     return { success: false, message };
